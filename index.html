@@ -33,10 +33,12 @@
     --radius-sm:12px;
   }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:#202226;color:var(--text);
+  html,body{margin:0;padding:0;color:var(--text);
     font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;
     -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
-  .stage{width:1600px;margin:0 auto;background:#FBFBF8;overflow:hidden}
+  html{background:var(--navy-1)}
+  body{background:linear-gradient(180deg,#FBFBF8 0%,#FBFBF8 60%,#F4F4EE 75%,var(--navy-1) 100%)}
+  .stage{max-width:1600px;width:100%;margin:0 auto;background:#FBFBF8;overflow:hidden}
 
   /* ======= NAV ======= */
   .nav-wrap{
