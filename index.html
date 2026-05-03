@@ -140,6 +140,7 @@
     box-shadow:0 30px 80px -30px rgba(10,26,56,.5), 0 1px 0 rgba(255,255,255,.6) inset;
     border:1px solid rgba(255,255,255,.08);
   }
+  .hero-photo .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .hero-photo .grain{position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay}
   .hero-photo .silhouette{position:absolute;inset:0;opacity:.22}
   .hero-photo .glow{
@@ -560,26 +561,8 @@
 
     <div class="hero-canvas">
       <div class="hero-photo">
+        <video class="hero-video" src="project/uploads/hero.mp4" autoplay muted loop playsinline preload="auto"></video>
         <div class="glow"></div>
-        <svg class="grain" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice">
-          <defs>
-            <pattern id="dots" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
-              <circle cx="1" cy="1" r="1" fill="#fff" opacity=".05"/>
-            </pattern>
-          </defs>
-          <rect width="800" height="520" fill="url(#dots)"/>
-        </svg>
-        <svg class="silhouette" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice">
-          <g fill="#000">
-            <ellipse cx="380" cy="220" rx="56" ry="64"/>
-            <path d="M280 520 L280 360 Q280 300 380 300 Q480 300 480 360 L480 520 Z"/>
-            <ellipse cx="560" cy="250" rx="42" ry="48"/>
-            <path d="M495 520 L495 380 Q495 330 560 330 Q625 330 625 380 L625 520 Z"/>
-            <ellipse cx="220" cy="260" rx="40" ry="46"/>
-            <path d="M160 520 L160 390 Q160 340 220 340 Q280 340 280 390 L280 520 Z"/>
-          </g>
-        </svg>
-        <div class="photo-label">Officers coordinating during training exercise</div>
       </div>
       <div class="hero-side">
         <div class="glass-card ops-card">
