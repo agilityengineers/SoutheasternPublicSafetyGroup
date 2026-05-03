@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Admin — RSS Feed · Southeastern Public Safety Group</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-1:#0A1A38; --navy-2:#102A52; --gold:#D9B24A;
+    --ink:#0B1320; --muted:#6B7280; --paper:#F7F7F4; --hair:rgba(15,23,42,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:'Inter',-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:640px;margin:64px auto;padding:0 24px}
+  .card{background:#fff;border:1px solid var(--hair);border-radius:20px;padding:32px;
+    box-shadow:0 14px 40px -20px rgba(10,26,56,.18)}
+  h1{font-size:24px;margin:0 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 28px}
+  label{display:block;font-size:13px;font-weight:600;color:var(--navy-1);margin:18px 0 8px}
+  input{width:100%;padding:12px 14px;border:1px solid var(--hair);border-radius:12px;
+    font:inherit;font-size:14px;color:var(--ink);background:#fff;outline:none;
+    transition:border-color .15s, box-shadow .15s}
+  input:focus{border-color:var(--navy-2);box-shadow:0 0 0 3px rgba(16,42,82,.08)}
+  .row{display:flex;gap:10px;align-items:center;margin-top:24px;flex-wrap:wrap}
+  button{cursor:pointer;border:none;font:inherit;font-weight:600;letter-spacing:-.005em;
+    padding:12px 22px;border-radius:999px;font-size:14px;transition:transform .15s, background .2s}
+  .primary{background:var(--navy-1);color:#fff}
+  .primary:hover{background:var(--navy-2);transform:translateY(-1px)}
+  .ghost{background:rgba(10,26,56,.06);color:var(--navy-1)}
+  .ghost:hover{background:rgba(10,26,56,.1)}
+  .msg{margin-top:18px;padding:12px 14px;border-radius:12px;font-size:13.5px;display:none}
+  .msg.ok{background:rgba(52,199,89,.1);color:#1F7A3A;display:block}
+  .msg.err{background:rgba(255,59,48,.08);color:#A1271F;display:block}
+  .hint{color:var(--muted);font-size:12.5px;margin-top:6px;line-height:1.5}
+  a.back{color:var(--navy-1);font-size:13px;text-decoration:none;display:inline-block;margin-top:24px}
+  a.back:hover{text-decoration:underline}
+  code{background:rgba(10,26,56,.06);padding:2px 6px;border-radius:6px;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>RSS Feed Settings</h1>
+    <p class="sub">Configure the news feed displayed in the “News &amp; Insights” section of the homepage.</p>
+
+    <label for="feedUrl">RSS Feed URL</label>
+    <input id="feedUrl" type="url" placeholder="https://example.com/feed.xml" autocomplete="off" />
+    <div class="hint">Any standard RSS 2.0 or Atom feed URL. Changes take effect immediately; the homepage cache refreshes on save.</div>
+
+    <label for="token">Admin Token</label>
+    <input id="token" type="password" placeholder="Enter admin token" autocomplete="off" />
+    <div class="hint">The token is printed in the server console on startup, or set via the <code>ADMIN_TOKEN</code> environment variable.</div>
+
+    <div class="row">
+      <button class="primary" id="save">Save feed</button>
+      <button class="ghost" id="preview">Preview feed</button>
+    </div>
+
+    <div id="msg" class="msg"></div>
+    <div id="preview-out" style="margin-top:18px"></div>
+
+    <a class="back" href="/">← Back to homepage</a>
+  </div>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const msg = (text, type) => {
+    const m = $('msg'); m.className = 'msg ' + (type || '');
+    m.textContent = text;
+  };
+
+  async function loadCurrent() {
+    try {
+      const r = await fetch('/api/config');
+      const j = await r.json();
+      if (j.feedUrl) $('feedUrl').value = j.feedUrl;
+    } catch (e) {}
+    const saved = sessionStorage.getItem('spsg_admin_token');
+    if (saved) $('token').value = saved;
+  }
+
+  $('save').addEventListener('click', async () => {
+    const feedUrl = $('feedUrl').value.trim();
+    const token = $('token').value.trim();
+    if (!feedUrl) return msg('Enter a feed URL.', 'err');
+    if (!token) return msg('Enter the admin token.', 'err');
+    try {
+      const r = await fetch('/api/config', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({ feedUrl }),
+      });
+      const j = await r.json();
+      if (!r.ok) return msg(j.error || 'Save failed.', 'err');
+      sessionStorage.setItem('spsg_admin_token', token);
+      msg('Saved. The homepage will use this feed.', 'ok');
+    } catch (e) { msg(String(e.message || e), 'err'); }
+  });
+
+  $('preview').addEventListener('click', async () => {
+    const feedUrl = $('feedUrl').value.trim();
+    if (!feedUrl) return msg('Enter a feed URL.', 'err');
+    msg('Loading…', '');
+    try {
+      const r = await fetch('/api/feed?url=' + encodeURIComponent(feedUrl) + '&refresh=1');
+      const j = await r.json();
+      if (!r.ok) return msg(j.error || 'Fetch failed.', 'err');
+      msg('Loaded ' + (j.items || []).length + ' items from “' + (j.title || 'feed') + '”.', 'ok');
+      const out = $('preview-out');
+      out.innerHTML = '<ol style="padding-left:20px;color:#1F2937;font-size:13.5px;line-height:1.5">'
+        + (j.items || []).slice(0, 8).map(it =>
+            '<li style="margin:6px 0"><a href="' + it.link + '" target="_blank" rel="noopener" style="color:#0A1A38">'
+            + (it.title || '(untitled)') + '</a></li>'
+          ).join('')
+        + '</ol>';
+    } catch (e) { msg(String(e.message || e), 'err'); }
+  });
+
+  loadCurrent();
+</script>
+</body>
+</html>

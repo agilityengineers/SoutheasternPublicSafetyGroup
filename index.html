@@ -248,6 +248,11 @@
   .ncard .more{margin-top:auto;color:var(--navy-1);font-weight:500;font-size:13.5px;text-decoration:none;display:inline-flex;gap:6px;align-items:center;letter-spacing:-.005em}
   .ncard .more .arr{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
   .ncard:hover .more .arr{transform:translateX(4px)}
+  .ncard .thumb.img{background:#0A1A38;background-size:cover;background-position:center}
+  .ncard .thumb.img.sm{height:130px}
+  .news-empty{grid-column:1 / -1;padding:40px;text-align:center;color:var(--muted);font-size:14px;
+    background:#fff;border:1px dashed var(--hair);border-radius:var(--radius-lg)}
+  .news-empty.err{color:#A1271F;border-color:rgba(161,39,31,.25);background:rgba(255,59,48,.04)}
 
   .ticker{
     margin-top:36px;display:flex;align-items:center;gap:18px;
@@ -620,67 +625,8 @@
       </div>
     </div>
 
-    <div class="news-grid">
-      <article class="ncard feature" data-source="AP · Atlanta" data-time="3h ago">
-        <div class="thumb">
-          <span class="src-pill">AP · Atlanta</span>
-          <svg class="silhouette" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
-            <defs><pattern id="nDots" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#fff" opacity=".06"/></pattern></defs>
-            <rect width="600" height="360" fill="url(#nDots)"/>
-            <g fill="rgba(0,0,0,.22)"><ellipse cx="300" cy="170" rx="50" ry="56"/><path d="M210 360 L210 270 Q210 220 300 220 Q390 220 390 270 L390 360 Z"/></g>
-          </svg>
-        </div>
-        <div class="meta">
-          <span class="tag">Local</span>
-          <span class="sep">·</span>
-          <span>3 hours ago</span>
-        </div>
-        <h4>Southeastern states announce joint mutual-aid framework ahead of hurricane season</h4>
-        <p>An eleven-state working group, led by emergency management directors, formalized a streamlined deployment protocol that could shorten cross-border response times by an estimated 40%.</p>
-        <a class="more" href="#">Read on AP <span class="arr">↗</span></a>
-      </article>
-
-      <article class="ncard" data-source="GovTech" data-time="6h ago">
-        <div class="thumb sm">
-          <span class="src-pill">GovTech</span>
-        </div>
-        <div class="meta">
-          <span class="tag policy">Policy</span>
-          <span class="sep">·</span>
-          <span>6 hours ago</span>
-        </div>
-        <h4>DOJ updates accreditation guidance for mid-sized agencies</h4>
-        <p>Revised CALEA pathway lowers documentation burden for departments under 200 sworn while preserving outcome-based standards.</p>
-        <a class="more" href="#">Continue <span class="arr">↗</span></a>
-      </article>
-
-      <article class="ncard" data-source="SPSG Brief" data-time="Yesterday">
-        <div class="thumb sm spsg">
-          <span class="src-pill gold">SPSG Brief</span>
-        </div>
-        <div class="meta">
-          <span class="tag insight">Insight</span>
-          <span class="sep">·</span>
-          <span>Yesterday</span>
-        </div>
-        <h4>What we learned from 47 staffing studies in 2025</h4>
-        <p>Patterns in shift configuration, span of control, and overtime reveal where mid-sized agencies are leaving capacity on the table.</p>
-        <a class="more" href="#">Read brief <span class="arr">→</span></a>
-      </article>
-
-      <article class="ncard" data-source="Police1" data-time="2d ago">
-        <div class="thumb sm alt">
-          <span class="src-pill">Police1</span>
-        </div>
-        <div class="meta">
-          <span class="tag training">Training</span>
-          <span class="sep">·</span>
-          <span>2 days ago</span>
-        </div>
-        <h4>CIT recertification windows shorten in three states</h4>
-        <p>Georgia, Tennessee, and South Carolina move toward annual refreshers, citing improved outcomes in mental-health response data.</p>
-        <a class="more" href="#">Continue <span class="arr">↗</span></a>
-      </article>
+    <div class="news-grid" id="news-grid" data-state="loading">
+      <div class="news-empty">Loading latest stories…</div>
     </div>
 
     <div class="ticker">
@@ -1086,6 +1032,105 @@
   const root = document.createElement('div');
   document.body.appendChild(root);
   ReactDOM.createRoot(root).render(<App/>);
+</script>
+
+<script>
+  // ---- News & Insights: render from /api/feed ----
+  (function () {
+    const grid = document.getElementById('news-grid');
+    if (!grid) return;
+
+    const TAG_RULES = [
+      { rx: /policy|legislat|regulat|doj|caleo|caleo|calea/i, cls: 'policy', label: 'Policy' },
+      { rx: /train|academy|cert|cit|drill|exercise/i,         cls: 'training', label: 'Training' },
+      { rx: /insight|brief|analysis|study|report/i,           cls: 'insight', label: 'Insight' },
+    ];
+
+    function escapeHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function timeAgo(dateStr) {
+      if (!dateStr) return '';
+      const d = new Date(dateStr);
+      if (isNaN(d)) return '';
+      const s = Math.max(1, Math.floor((Date.now() - d.getTime()) / 1000));
+      if (s < 60)        return s + 's ago';
+      const m = Math.floor(s / 60);  if (m < 60) return m + ' min ago';
+      const h = Math.floor(m / 60);  if (h < 24) return h + (h === 1 ? ' hour ago' : ' hours ago');
+      const dd = Math.floor(h / 24); if (dd < 7) return dd + (dd === 1 ? ' day ago'  : ' days ago');
+      return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    }
+    function sourceFrom(item, feedTitle) {
+      try {
+        if (item.link) {
+          const host = new URL(item.link).hostname.replace(/^www\./, '');
+          if (host) return host;
+        }
+      } catch (e) {}
+      return feedTitle || 'Source';
+    }
+    function tagFor(item) {
+      const text = (item.category || '') + ' ' + (item.title || '') + ' ' + (item.description || '');
+      for (const r of TAG_RULES) if (r.rx.test(text)) return r;
+      return { cls: '', label: item.category ? item.category.split(',')[0].trim().slice(0, 24) : 'News' };
+    }
+    function trim(s, n) {
+      s = (s || '').trim();
+      return s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s;
+    }
+    function thumbBg(image) {
+      return image ? ' style="background-image:url(' + image.replace(/"/g, '%22') + ')"' : '';
+    }
+
+    function renderItems(feedTitle, items) {
+      if (!items || !items.length) {
+        grid.dataset.state = 'empty';
+        grid.innerHTML = '<div class="news-empty">No items in this feed yet.</div>';
+        return;
+      }
+      const top = items.slice(0, 4);
+      const html = top.map((item, i) => {
+        const isFeature = i === 0;
+        const src = escapeHtml(sourceFrom(item, feedTitle));
+        const tag = tagFor(item);
+        const when = escapeHtml(timeAgo(item.pubDate) || (item.pubDate ? '' : ''));
+        const title = escapeHtml(trim(item.title, isFeature ? 140 : 100) || '(untitled)');
+        const desc = escapeHtml(trim(item.description, isFeature ? 240 : 160));
+        const link = escapeHtml(item.link || '#');
+        const thumbCls = 'thumb' + (isFeature ? '' : ' sm') + (item.image ? ' img' : (i === 2 ? ' spsg' : (i === 3 ? ' alt' : '')));
+        const pillCls = 'src-pill' + (i === 2 && !item.image ? ' gold' : '');
+        return ''
+          + '<article class="ncard' + (isFeature ? ' feature' : '') + '">'
+          +   '<div class="' + thumbCls + '"' + thumbBg(item.image) + '>'
+          +     '<span class="' + pillCls + '">' + src + '</span>'
+          +   '</div>'
+          +   '<div class="meta">'
+          +     '<span class="tag ' + tag.cls + '">' + escapeHtml(tag.label) + '</span>'
+          +     (when ? '<span class="sep">·</span><span>' + when + '</span>' : '')
+          +   '</div>'
+          +   '<h4>' + title + '</h4>'
+          +   (desc ? '<p>' + desc + '</p>' : '')
+          +   '<a class="more" href="' + link + '" target="_blank" rel="noopener">Read article <span class="arr">↗</span></a>'
+          + '</article>';
+      }).join('');
+      grid.dataset.state = 'ready';
+      grid.innerHTML = html;
+    }
+
+    fetch('/api/feed')
+      .then(r => r.json().then(j => ({ ok: r.ok, j })))
+      .then(({ ok, j }) => {
+        if (!ok) throw new Error(j && j.error || 'Failed to load feed');
+        renderItems(j.title || '', j.items || []);
+      })
+      .catch(err => {
+        grid.dataset.state = 'error';
+        grid.innerHTML = '<div class="news-empty err">Could not load news feed: '
+          + String(err.message || err).replace(/</g, '&lt;') + '</div>';
+      });
+  })();
 </script>
 
 </body>
