@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Southeastern Public Safety Group — Homepage</title>
+<meta name="viewport" content="width=1600" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<style>
+  :root{
+    --navy-1:#0A1A38;
+    --navy-2:#102A52;
+    --navy-3:#1A3A6B;
+    --navy-soft:#E9EEF6;
+    --gold:#D9B24A;
+    --gold-soft:#F5E9C8;
+    --ink:#0B1320;
+    --text:#1F2937;
+    --muted:#6B7280;
+    --hair:rgba(15,23,42,.08);
+    --paper:#F7F7F4;
+    --paper-2:#FAFAF7;
+    --tint:rgba(217,178,74,.08);
+    --radius-lg:28px;
+    --radius-md:18px;
+    --radius-sm:12px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#202226;color:var(--text);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  .stage{width:1600px;margin:0 auto;background:#FBFBF8;overflow:hidden}
+
+  /* ======= NAV ======= */
+  .nav-wrap{
+    position:sticky;top:0;z-index:50;
+    padding:18px 32px 0;
+  }
+  .nav{
+    background:rgba(255,255,255,.72);
+    -webkit-backdrop-filter:saturate(180%) blur(20px);
+    backdrop-filter:saturate(180%) blur(20px);
+    border:1px solid rgba(255,255,255,.6);
+    box-shadow:0 1px 0 rgba(255,255,255,.6) inset, 0 8px 30px -10px rgba(10,26,56,.12);
+    border-radius:999px;
+    padding:10px 14px 10px 28px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand img{height:48px;width:auto;display:block}
+  .navlinks{display:flex;gap:6px;align-items:center}
+  .navlinks a{
+    text-decoration:none;color:var(--ink);font-weight:500;font-size:13.5px;letter-spacing:-.005em;
+    padding:9px 16px;border-radius:999px;transition:background .2s, color .2s;
+  }
+  .navlinks a:hover{background:rgba(10,26,56,.05)}
+  .navlinks a.active{background:rgba(10,26,56,.06);color:var(--navy-1)}
+  .nav-cta{display:flex;gap:8px;align-items:center}
+  .iconbtn{
+    width:38px;height:38px;border-radius:999px;display:grid;place-items:center;
+    background:rgba(10,26,56,.04);color:var(--navy-1);border:none;cursor:pointer;
+    transition:background .2s;
+  }
+  .iconbtn:hover{background:rgba(10,26,56,.08)}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;
+    font-family:inherit;font-weight:500;letter-spacing:-.005em;text-decoration:none;
+    transition:transform .15s ease, background .2s, color .2s, box-shadow .2s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn .arr{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  .btn:hover .arr{transform:translateX(3px)}
+  .btn-pill-primary{
+    background:var(--navy-1);color:#fff;padding:11px 20px;border-radius:999px;font-size:13.5px;
+    box-shadow:0 4px 14px -4px rgba(10,26,56,.4);
+  }
+  .btn-pill-primary:hover{background:var(--navy-2)}
+  .btn-pill-ghost{
+    background:rgba(10,26,56,.04);color:var(--navy-1);padding:11px 20px;border-radius:999px;font-size:13.5px;
+  }
+  .btn-pill-ghost:hover{background:rgba(10,26,56,.08)}
+  .btn-pill-gold{
+    background:var(--gold);color:var(--navy-1);padding:13px 24px;border-radius:999px;font-size:14.5px;font-weight:600;
+    box-shadow:0 6px 22px -6px rgba(217,178,74,.55);
+  }
+  .btn-pill-gold:hover{background:#E2BD55}
+  .btn-link{
+    background:transparent;color:var(--navy-1);font-size:14px;padding:0;
+  }
+
+  /* ======= HERO ======= */
+  .hero{
+    position:relative;padding:80px 56px 64px;background:
+      radial-gradient(1200px 600px at 88% -10%, rgba(217,178,74,.18), transparent 55%),
+      radial-gradient(900px 500px at -10% 110%, rgba(10,26,56,.08), transparent 55%),
+      linear-gradient(180deg,#FBFBF8 0%, #F4F4EE 100%);
+    overflow:hidden;
+  }
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:12.5px;color:var(--navy-2);font-weight:500;letter-spacing:.01em;
+    background:rgba(255,255,255,.7);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border:1px solid rgba(10,26,56,.06);padding:8px 16px;border-radius:999px;
+    box-shadow:0 1px 0 rgba(255,255,255,.6) inset;
+  }
+  .hero-eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(217,178,74,.18)}
+  .hero h1{
+    font-family:'Inter';font-weight:600;font-size:84px;line-height:1.02;letter-spacing:-.035em;
+    color:var(--ink);margin:28px 0 24px;text-wrap:balance;max-width:1100px;
+  }
+  .hero h1 em{
+    font-family:'Newsreader';font-style:italic;font-weight:300;
+    background:linear-gradient(180deg, var(--navy-2), var(--navy-1));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    letter-spacing:-.02em;
+  }
+  .hero .lede{
+    max-width:680px;font-size:20px;line-height:1.45;color:var(--muted);font-weight:400;letter-spacing:-.005em;
+    margin:0 0 36px;
+  }
+  .hero-actions{display:flex;gap:12px;align-items:center;margin-bottom:64px}
+
+  /* layered hero canvas */
+  .hero-canvas{
+    position:relative;display:grid;grid-template-columns:1.4fr 1fr;gap:24px;
+  }
+  .hero-photo{
+    position:relative;border-radius:var(--radius-lg);overflow:hidden;height:520px;
+    background:
+      linear-gradient(180deg, rgba(10,26,56,.0) 40%, rgba(10,26,56,.55) 100%),
+      linear-gradient(140deg,#1A3A6B 0%, #0A1A38 60%, #06112A 100%);
+    box-shadow:0 30px 80px -30px rgba(10,26,56,.5), 0 1px 0 rgba(255,255,255,.6) inset;
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .hero-photo .grain{position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay}
+  .hero-photo .silhouette{position:absolute;inset:0;opacity:.22}
+  .hero-photo .glow{
+    position:absolute;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle, rgba(217,178,74,.35), transparent 65%);
+    top:-160px;right:-160px;filter:blur(20px);
+  }
+  .hero-photo .ph-cap{
+    position:absolute;left:24px;bottom:22px;
+    background:rgba(10,26,56,.55);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,.14);
+    color:#E5ECF6;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.02em;
+    padding:10px 14px;border-radius:12px;
+  }
+  .hero-photo .ph-cap b{color:#fff;font-weight:500}
+
+  .hero-side{display:flex;flex-direction:column;gap:24px}
+  .glass-card{
+    background:rgba(255,255,255,.72);
+    -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+    border:1px solid rgba(255,255,255,.6);
+    box-shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 14px 40px -20px rgba(10,26,56,.18);
+    border-radius:var(--radius-lg);padding:28px;
+  }
+  .ops-card .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:14px}
+  .ops-card .ops-row{
+    display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--hair);
+  }
+  .ops-card .ops-row:first-of-type{border-top:none}
+  .ops-card .pulse{
+    width:8px;height:8px;border-radius:50%;background:#34c759;
+    box-shadow:0 0 0 4px rgba(52,199,89,.18);
+  }
+  .ops-card .ops-text{font-size:14px;color:var(--ink);font-weight:500;flex:1;letter-spacing:-.005em}
+  .ops-card .ops-num{
+    font-family:'JetBrains Mono';font-size:12.5px;color:var(--navy-2);
+    background:rgba(10,26,56,.05);padding:3px 8px;border-radius:6px
+  }
+
+  .stat-stack{
+    background:linear-gradient(160deg, var(--navy-2), var(--navy-1));
+    color:#fff;border-radius:var(--radius-lg);padding:28px;
+    box-shadow:0 22px 60px -22px rgba(10,26,56,.5);
+    position:relative;overflow:hidden;
+  }
+  .stat-stack::after{
+    content:"";position:absolute;width:300px;height:300px;border-radius:50%;
+    background:radial-gradient(circle, rgba(217,178,74,.18), transparent 60%);
+    right:-100px;top:-80px;
+  }
+  .stat-stack .row{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline;padding:14px 0;border-top:1px solid rgba(255,255,255,.1);position:relative;z-index:1}
+  .stat-stack .row:first-of-type{border-top:none;padding-top:4px}
+  .stat-stack .k{font-family:'Inter';font-size:36px;font-weight:600;letter-spacing:-.03em}
+  .stat-stack .k em{font-family:'Newsreader';font-style:italic;font-weight:300;color:var(--gold)}
+  .stat-stack .l{font-size:13px;color:#B6C2D6;letter-spacing:-.005em}
+
+  /* ======= NEWS & INSIGHTS ======= */
+  .news{padding:96px 56px 80px;background:linear-gradient(180deg,#FBFBF8 0%, #F4F4EE 100%);position:relative}
+  .news-head{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end;margin-bottom:40px}
+  .news-title{font-family:'Inter';font-weight:600;font-size:54px;line-height:1.04;letter-spacing:-.035em;color:var(--ink);margin:0;max-width:14ch;text-wrap:balance}
+  .news-title em{font-family:'Newsreader';font-style:italic;font-weight:300;color:var(--navy-2)}
+  .news-side p{font-size:16.5px;line-height:1.5;color:var(--muted);margin:0 0 16px;max-width:480px;letter-spacing:-.005em}
+  .news-actions{display:flex;gap:12px;align-items:center}
+  .btn-link{text-decoration:none;color:var(--navy-1);font-size:14px;font-weight:500;letter-spacing:-.005em;padding:11px 4px}
+  .btn-link:hover{color:var(--navy-2)}
+
+  .news-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:18px}
+  .ncard{
+    background:#fff;border:1px solid var(--hair);border-radius:var(--radius-lg);padding:20px 20px 24px;
+    display:flex;flex-direction:column;gap:14px;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s;
+    overflow:hidden;
+  }
+  .ncard:hover{transform:translateY(-3px);box-shadow:0 24px 50px -28px rgba(10,26,56,.22)}
+  .ncard.feature{grid-row:span 1;background:linear-gradient(160deg,#fff,#FAF7EC)}
+  .ncard .thumb{
+    position:relative;border-radius:18px;overflow:hidden;height:200px;
+    background:linear-gradient(140deg,#1A3A6B,#06112A);
+    border:1px solid rgba(255,255,255,.06);
+  }
+  .ncard .thumb.sm{height:130px;background:linear-gradient(140deg,#243a5e,#0e1f3f)}
+  .ncard .thumb.alt{background:linear-gradient(140deg,#3b4a66,#1A2742)}
+  .ncard .thumb.spsg{background:linear-gradient(140deg,#0A1A38 0%,#1A3A6B 70%, #D9B24A 180%)}
+  .ncard .thumb .silhouette{position:absolute;inset:0;width:100%;height:100%}
+  .ncard .thumb .thumb-cap{
+    position:absolute;left:12px;bottom:10px;font-family:'JetBrains Mono';font-size:10.5px;color:rgba(255,255,255,.65);
+  }
+  .src-pill{
+    position:absolute;top:12px;left:12px;
+    background:rgba(255,255,255,.92);color:var(--navy-1);
+    font-size:11px;font-weight:600;letter-spacing:.04em;padding:5px 10px;border-radius:999px;
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  }
+  .src-pill.gold{background:var(--gold);color:var(--navy-1)}
+  .ncard .meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);letter-spacing:-.005em;font-weight:500}
+  .ncard .meta .tag{
+    background:rgba(10,26,56,.06);color:var(--navy-2);padding:3px 9px;border-radius:999px;font-weight:600;font-size:11px;letter-spacing:.02em;
+  }
+  .ncard .meta .tag.policy{background:rgba(90,200,250,.12);color:#0E5A8A}
+  .ncard .meta .tag.training{background:rgba(52,199,89,.12);color:#1F7A3A}
+  .ncard .meta .tag.insight{background:rgba(217,178,74,.18);color:#8B6F1F}
+  .ncard .meta .sep{opacity:.5}
+  .ncard h4{font-family:'Inter';font-weight:600;font-size:19px;line-height:1.22;letter-spacing:-.018em;margin:0;color:var(--ink);text-wrap:balance}
+  .ncard.feature h4{font-size:26px;line-height:1.15;letter-spacing:-.025em}
+  .ncard p{font-size:13.5px;line-height:1.5;color:var(--muted);margin:0;letter-spacing:-.005em;flex:1}
+  .ncard.feature p{font-size:15px}
+  .ncard .more{margin-top:auto;color:var(--navy-1);font-weight:500;font-size:13.5px;text-decoration:none;display:inline-flex;gap:6px;align-items:center;letter-spacing:-.005em}
+  .ncard .more .arr{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  .ncard:hover .more .arr{transform:translateX(4px)}
+
+  .ticker{
+    margin-top:36px;display:flex;align-items:center;gap:18px;
+    background:#fff;border:1px solid var(--hair);border-radius:999px;padding:10px 14px 10px 18px;
+    overflow:hidden;
+  }
+  .tk-label{
+    font-family:'JetBrains Mono';font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    color:#fff;background:var(--navy-1);padding:6px 12px;border-radius:999px;flex:0 0 auto;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .tk-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(217,178,74,.25);animation:tkpulse 2s ease-in-out infinite}
+  @keyframes tkpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.2);opacity:.7}}
+  .tk-track{display:flex;gap:36px;flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);animation:tkscroll 38s linear infinite;white-space:nowrap}
+  .tk-track span{font-size:13.5px;color:var(--text);letter-spacing:-.005em;flex:0 0 auto}
+  .tk-track span b{color:var(--navy-1);font-weight:600;margin-right:6px}
+  @keyframes tkscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ======= TRUST STRIP ======= */
+  .trust{
+    padding:36px 56px;display:flex;align-items:center;gap:48px;
+    border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
+    background:rgba(255,255,255,.6);
+  }
+  .trust .lbl{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;font-weight:500;white-space:nowrap}
+  .trust .row{display:flex;justify-content:space-around;align-items:center;flex:1;gap:36px}
+  .trust .item{display:flex;align-items:center;gap:10px;color:var(--navy-1);font-weight:600;font-size:13.5px;letter-spacing:.01em;opacity:.78}
+  .trust .item .g{width:18px;height:18px;background:var(--navy-1);opacity:.7}
+  .trust .item.shield .g{clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%);height:20px}
+  .trust .item.diamond .g{transform:rotate(45deg);border-radius:2px}
+  .trust .item.circle .g{border-radius:50%}
+  .trust .item.bar .g{width:24px;height:8px;border-radius:99px}
+  .trust .item.tri .g{clip-path:polygon(50% 0,100% 100%,0 100%)}
+
+  /* ======= SECTION COMMON ======= */
+  .section{padding:120px 56px;position:relative}
+  .section.tinted{background:#F4F4EE}
+  .section.dark{background:linear-gradient(180deg,#0A1A38,#06112A);color:#fff}
+
+  .section-h{
+    display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:end;margin-bottom:64px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    color:var(--navy-2);font-size:12.5px;font-weight:500;letter-spacing:-.005em;margin-bottom:18px;
+    background:rgba(10,26,56,.05);padding:6px 12px;border-radius:999px;
+  }
+  .section.dark .eyebrow{color:#F5E9C8;background:rgba(217,178,74,.12)}
+  .eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .section h2{
+    font-family:'Inter';font-weight:600;font-size:64px;line-height:1.02;letter-spacing:-.035em;
+    color:var(--ink);margin:0;max-width:14ch;text-wrap:balance;
+  }
+  .section.dark h2{color:#fff}
+  .section h2 em{font-family:'Newsreader';font-style:italic;font-weight:300;color:var(--navy-2)}
+  .section.dark h2 em{color:var(--gold)}
+  .section-h .right{
+    font-size:17.5px;line-height:1.5;color:var(--muted);max-width:480px;letter-spacing:-.005em;justify-self:end;
+  }
+  .section.dark .section-h .right{color:#B6C2D6}
+
+  /* ======= SERVICES ======= */
+  .services{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px;}
+  .svc{
+    background:#fff;border-radius:var(--radius-lg);padding:36px;
+    border:1px solid var(--hair);
+    display:flex;flex-direction:column;gap:24px;min-height:440px;
+    transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s;
+    position:relative;overflow:hidden;
+  }
+  .svc:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(10,26,56,.25)}
+  .svc.hero-svc{
+    background:linear-gradient(160deg,#fff 0%, #F8F6EC 100%);
+    grid-row:span 1;
+  }
+  .svc.hero-svc::after{
+    content:"";position:absolute;width:280px;height:280px;border-radius:50%;
+    background:radial-gradient(circle, var(--gold-soft), transparent 70%);
+    right:-80px;bottom:-100px;
+  }
+  .svc .top{display:flex;align-items:start;justify-content:space-between}
+  .svc .icon{
+    width:56px;height:56px;border-radius:18px;
+    background:linear-gradient(160deg, #fff, #F4F4EE);
+    border:1px solid var(--hair);
+    display:grid;place-items:center;color:var(--navy-1);
+    box-shadow:0 1px 0 #fff inset, 0 8px 18px -10px rgba(10,26,56,.18);
+  }
+  .svc.hero-svc .icon{
+    background:linear-gradient(160deg, var(--gold), #C99C36);color:#fff;border-color:transparent;
+    box-shadow:0 8px 22px -6px rgba(217,178,74,.6);
+  }
+  .svc .num{font-family:'JetBrains Mono';font-size:11px;color:var(--muted);letter-spacing:.04em}
+  .svc h3{
+    font-family:'Inter';font-weight:600;font-size:26px;letter-spacing:-.025em;margin:0;color:var(--ink);
+  }
+  .svc p{font-size:15.5px;line-height:1.5;color:var(--muted);margin:0;letter-spacing:-.005em;flex:1}
+  .svc .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .svc .chip{font-size:12px;color:var(--navy-2);background:rgba(10,26,56,.05);padding:6px 12px;border-radius:999px;letter-spacing:-.005em;font-weight:500}
+  .svc .more{
+    color:var(--navy-1);font-weight:500;font-size:14.5px;text-decoration:none;
+    display:inline-flex;align-items:center;gap:8px;letter-spacing:-.005em;
+  }
+  .svc .more .arr{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+  .svc:hover .more .arr{transform:translateX(4px)}
+
+  /* ======= EXPERTISE ======= */
+  .exp{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .exp .photo{
+    position:relative;border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/5;
+    background:linear-gradient(160deg,#1A3A6B,#06112A);
+    box-shadow:0 30px 70px -30px rgba(10,26,56,.45);
+    border:1px solid rgba(255,255,255,.06);
+  }
+  .exp .photo .glow{
+    position:absolute;inset:auto -80px -120px auto;width:380px;height:380px;border-radius:50%;
+    background:radial-gradient(circle, rgba(217,178,74,.32), transparent 65%);filter:blur(10px);
+  }
+  .exp .photo .silhouette{position:absolute;inset:0;opacity:.22}
+  .exp .photo .ph-cap{
+    position:absolute;left:18px;bottom:18px;
+    background:rgba(255,255,255,.92);font-family:'JetBrains Mono';font-size:11px;color:var(--ink);
+    padding:8px 12px;border-radius:10px;letter-spacing:.01em;
+  }
+  .exp .photo .badge{
+    position:absolute;top:20px;left:20px;
+    background:var(--gold);color:var(--navy-1);font-family:'Inter';font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+    padding:7px 12px;border-radius:999px;
+  }
+  .exp .copy h3{
+    font-family:'Inter';font-weight:600;font-size:42px;letter-spacing:-.03em;line-height:1.05;margin:0 0 20px;color:var(--ink);
+  }
+  .exp .copy h3 em{font-family:'Newsreader';font-style:italic;font-weight:300;color:var(--navy-2)}
+  .exp .copy p{font-size:17px;line-height:1.5;color:var(--muted);margin:0 0 36px;letter-spacing:-.005em;max-width:480px}
+  .creds{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:36px}
+  .cred{
+    background:#fff;border:1px solid var(--hair);border-radius:var(--radius-md);padding:20px;
+  }
+  .cred .ki{
+    width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(160deg,var(--navy-soft),#fff);
+    color:var(--navy-1);display:grid;place-items:center;margin-bottom:14px;
+  }
+  .cred h4{font-family:'Inter';font-size:15.5px;font-weight:600;margin:0 0 6px;color:var(--ink);letter-spacing:-.015em}
+  .cred p{font-size:13px;line-height:1.45;color:var(--muted);margin:0;letter-spacing:-.005em}
+
+  /* ======= STATS BAND ======= */
+  .stats-band{
+    background:linear-gradient(160deg,#0A1A38 0%, #102A52 60%, #06112A 100%);
+    color:#fff;padding:88px 56px;position:relative;overflow:hidden;
+    border-radius:var(--radius-lg);margin:0 32px;
+  }
+  .stats-band::before{
+    content:"";position:absolute;width:600px;height:600px;border-radius:50%;
+    background:radial-gradient(circle, rgba(217,178,74,.18), transparent 65%);
+    right:-180px;top:-150px;
+  }
+  .stats-band::after{
+    content:"";position:absolute;width:400px;height:400px;border-radius:50%;
+    background:radial-gradient(circle, rgba(26,58,107,.6), transparent 65%);
+    left:-100px;bottom:-150px;
+  }
+  .stats-band .head{display:flex;align-items:end;justify-content:space-between;margin-bottom:60px;position:relative;z-index:1}
+  .stats-band .head h3{
+    font-family:'Inter';font-weight:600;font-size:48px;letter-spacing:-.03em;margin:0;line-height:1.05;max-width:14ch;
+  }
+  .stats-band .head h3 em{font-family:'Newsreader';font-style:italic;font-weight:300;color:var(--gold)}
+  .stats-band .head .sub{font-size:16px;color:#B6C2D6;max-width:340px;letter-spacing:-.005em;line-height:1.5}
+  .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;position:relative;z-index:1}
+  .sb-stat .k{font-family:'Inter';font-weight:500;font-size:72px;letter-spacing:-.04em;line-height:1;color:#fff}
+  .sb-stat .k em{color:var(--gold);font-family:'Newsreader';font-weight:300;font-style:italic}
+  .sb-stat .l{font-size:14px;color:#B6C2D6;margin-top:14px;letter-spacing:-.005em;line-height:1.4}
+  .sb-stat{padding-right:20px;border-right:1px solid rgba(255,255,255,.1)}
+  .sb-stat:last-child{border-right:none}
+
+  /* ======= TESTIMONIALS ======= */
+  .quotes{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
+  .q{
+    background:#fff;border-radius:var(--radius-lg);padding:36px;border:1px solid var(--hair);
+    display:flex;flex-direction:column;gap:24px;
+  }
+  .q.feature{
+    background:linear-gradient(160deg,#0A1A38,#102A52);color:#fff;border-color:transparent;
+    box-shadow:0 30px 70px -30px rgba(10,26,56,.5);
+  }
+  .q .qmark{
+    font-family:'Newsreader';font-style:italic;font-size:80px;line-height:.5;
+    color:var(--gold);margin-top:18px;height:18px;
+  }
+  .q .body{
+    font-family:'Newsreader';font-weight:300;font-size:24px;line-height:1.32;letter-spacing:-.012em;
+    color:var(--ink);text-wrap:pretty;
+  }
+  .q.feature .body{color:#fff;font-size:30px;line-height:1.25}
+  .q.compact .body{font-size:20px;line-height:1.32}
+  .q .by{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:14px}
+  .q .av{
+    width:40px;height:40px;border-radius:50%;flex:0 0 40px;
+    background:
+      radial-gradient(circle at 60% 40%, #BFCAD9, #6F7E94 70%);
+    border:1px solid rgba(0,0,0,.06);
+  }
+  .q.feature .av{border-color:rgba(255,255,255,.16)}
+  .q .who{font-weight:600;font-size:14.5px;color:var(--ink);letter-spacing:-.005em}
+  .q.feature .who{color:#fff}
+  .q .role{font-size:12.5px;color:var(--muted);margin-top:2px;letter-spacing:-.005em}
+  .q.feature .role{color:#B6C2D6}
+
+  /* ======= CTA ======= */
+  .cta-wrap{padding:0 32px 32px}
+  .cta{
+    background:linear-gradient(140deg,#0A1A38 0%,#102A52 50%,#1A3A6B 100%);
+    border-radius:var(--radius-lg);
+    padding:80px 64px;color:#fff;
+    display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:center;
+    position:relative;overflow:hidden;
+    box-shadow:0 40px 100px -40px rgba(10,26,56,.55);
+  }
+  .cta::before{
+    content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle, rgba(217,178,74,.3), transparent 65%);
+    right:-120px;top:-80px;
+  }
+  .cta h3{
+    font-family:'Inter';font-weight:600;font-size:54px;line-height:1.04;letter-spacing:-.035em;margin:0 0 18px;text-wrap:balance;position:relative;z-index:1;
+  }
+  .cta h3 em{font-family:'Newsreader';font-style:italic;font-weight:300;color:var(--gold)}
+  .cta p{font-size:17px;line-height:1.5;color:#B6C2D6;max-width:520px;margin:0;letter-spacing:-.005em;position:relative;z-index:1}
+  .cta .actions{display:flex;flex-direction:column;gap:12px;align-items:flex-start;position:relative;z-index:1}
+  .cta .actions .btn-pill-gold{width:auto}
+  .cta-meta{font-family:'JetBrains Mono';font-size:11.5px;color:#8B98AE;margin-top:8px;letter-spacing:.02em}
+
+  /* ======= FOOTER ======= */
+  footer{
+    background:#06112A;color:#B6C2D6;padding:80px 56px 32px;
+  }
+  .foot-grid{
+    display:grid;grid-template-columns:1.4fr repeat(3,1fr) 1.2fr;gap:60px;padding-bottom:48px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .foot-brand img{height:56px;filter:brightness(0) invert(1) opacity(.9)}
+  .foot-brand p{font-size:13.5px;line-height:1.6;color:#8B98AE;margin:22px 0 22px;max-width:300px;letter-spacing:-.005em}
+  .foot-brand address{font-style:normal;font-size:13.5px;line-height:1.7;color:#B6C2D6;letter-spacing:-.005em}
+  .foot-brand address b{color:#fff;font-weight:600;letter-spacing:.06em;font-size:11px;text-transform:uppercase;display:block;margin-bottom:6px}
+  .foot-col h5{
+    font-family:'Inter';font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#fff;font-weight:600;margin:0 0 18px;
+  }
+  .foot-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:11px}
+  .foot-col a{color:#B6C2D6;text-decoration:none;font-size:13.5px;letter-spacing:-.005em}
+  .foot-col a:hover{color:#fff}
+  .foot-news p{font-size:13.5px;color:#8B98AE;margin:0 0 16px;letter-spacing:-.005em;line-height:1.5}
+  .foot-inp{
+    display:flex;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+    border-radius:999px;overflow:hidden;
+  }
+  .foot-inp input{
+    flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:13px;padding:12px 18px;font-family:inherit;letter-spacing:-.005em;
+  }
+  .foot-inp input::placeholder{color:#6F7C92}
+  .foot-inp button{
+    background:var(--gold);color:var(--navy-1);border:none;padding:0 20px;font-weight:600;font-size:13px;cursor:pointer;font-family:inherit;
+  }
+  .foot-news .h{
+    font-family:'Inter';font-weight:600;color:#fff;font-size:18px;letter-spacing:-.015em;margin-top:22px
+  }
+  .foot-news .meta{font-family:'JetBrains Mono';font-size:11px;color:#6F7C92;margin-top:6px}
+  .foot-bot{
+    padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:#6F7C92;letter-spacing:-.005em;
+  }
+  .foot-bot .legal{display:flex;gap:22px}
+  .foot-bot a{color:#6F7C92;text-decoration:none}
+  .foot-bot a:hover{color:#fff}
+
+</style>
+</head>
+<body>
+
+<div class="stage" data-screen-label="01 Homepage" id="stage">
+
+  <!-- NAV -->
+  <div class="nav-wrap">
+    <nav class="nav">
+      <a class="brand" href="#"><img src="assets/spsg-logo.jpg" alt="Southeastern Public Safety Group"/></a>
+      <div class="navlinks">
+        <a href="#" class="active">Services</a>
+        <a href="#">About</a>
+        <a href="#">Resources</a>
+        <a href="#news">News &amp; Insights</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="nav-cta">
+        <button class="iconbtn" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="9" r="6"/><path d="M14 14 L18 18" stroke-linecap="round"/></svg>
+        </button>
+        <a href="#" class="btn btn-pill-primary">Request a briefing <span class="arr">→</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-eyebrow">
+      <span class="dot"></span>
+      <span>Public safety · Law enforcement · Emergency response</span>
+    </div>
+    <h1>
+      Mission-ready counsel for the agencies that <em>protect our communities.</em>
+    </h1>
+    <p class="lede">
+      For nearly two decades, Southeastern has stood beside chiefs, command staff, and emergency managers — delivering training, consulting, and strategic support shaped by real command experience.
+    </p>
+    <div class="hero-actions">
+      <a href="#" class="btn btn-pill-gold">Schedule a consultation <span class="arr">→</span></a>
+      <a href="#" class="btn btn-pill-ghost">Explore services</a>
+    </div>
+
+    <div class="hero-canvas">
+      <div class="hero-photo">
+        <div class="glow"></div>
+        <svg class="grain" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="dots" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse">
+              <circle cx="1" cy="1" r="1" fill="#fff" opacity=".05"/>
+            </pattern>
+          </defs>
+          <rect width="800" height="520" fill="url(#dots)"/>
+        </svg>
+        <svg class="silhouette" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice">
+          <g fill="#000">
+            <ellipse cx="380" cy="220" rx="56" ry="64"/>
+            <path d="M280 520 L280 360 Q280 300 380 300 Q480 300 480 360 L480 520 Z"/>
+            <ellipse cx="560" cy="250" rx="42" ry="48"/>
+            <path d="M495 520 L495 380 Q495 330 560 330 Q625 330 625 380 L625 520 Z"/>
+            <ellipse cx="220" cy="260" rx="40" ry="46"/>
+            <path d="M160 520 L160 390 Q160 340 220 340 Q280 340 280 390 L280 520 Z"/>
+          </g>
+        </svg>
+        <div class="ph-cap">
+          <b>// PHOTOGRAPHY</b><br/>
+          On-the-ground image of officers / responders coordinating during exercise.
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="glass-card ops-card">
+          <div class="label">Live operations</div>
+          <div class="ops-row">
+            <span class="pulse"></span>
+            <span class="ops-text">Active engagements</span>
+            <span class="ops-num">14</span>
+          </div>
+          <div class="ops-row">
+            <span class="pulse" style="background:#D9B24A;box-shadow:0 0 0 4px rgba(217,178,74,.18)"></span>
+            <span class="ops-text">Instructor cohorts</span>
+            <span class="ops-num">6</span>
+          </div>
+          <div class="ops-row">
+            <span class="pulse" style="background:#5AC8FA;box-shadow:0 0 0 4px rgba(90,200,250,.2)"></span>
+            <span class="ops-text">Completion rate · Q2</span>
+            <span class="ops-num">92%</span>
+          </div>
+        </div>
+
+        <div class="stat-stack">
+          <div class="row"><div class="k">340<em>+</em></div><div class="l">agencies served across the Southeast</div></div>
+          <div class="row"><div class="k">17 <em>yrs</em></div><div class="l">in the field — since 2008</div></div>
+          <div class="row"><div class="k">11</div><div class="l">southeastern states covered</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWS & INSIGHTS ============ -->
+  <!--
+    RSS / news-feed integration point.
+    The cards below are static placeholders. To wire live data:
+      1. Stand up a small server-side proxy (CORS-safe) that pulls from sources like:
+         - Google News RSS (q=public+safety+southeast),
+         - AP regional feeds, state agency RSS, Govtech, Police1, FireRescue1.
+         - Convert RSS → JSON via a service like rss2json or a custom worker.
+      2. Replace the static <article> nodes by rendering from `await fetch('/api/news').then(r=>r.json())`.
+      3. Keep `data-source` and `data-time` attributes — they drive the source pill + timestamp.
+  -->
+  <section class="news" id="news">
+    <div class="news-head">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> News &amp; Insights</div>
+        <h3 class="news-title">Trending across <em>the field.</em></h3>
+      </div>
+      <div class="news-side">
+        <p>Curated coverage from local outlets, federal agencies, and our own desk — updated continuously, written for command staff.</p>
+        <div class="news-actions">
+          <a href="#" class="btn btn-pill-ghost">View all news <span class="arr">→</span></a>
+          <a href="#" class="btn-link">Subscribe to RSS ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="news-grid">
+      <article class="ncard feature" data-source="AP · Atlanta" data-time="3h ago">
+        <div class="thumb">
+          <span class="src-pill">AP · Atlanta</span>
+          <svg class="silhouette" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
+            <defs><pattern id="nDots" x="0" y="0" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#fff" opacity=".06"/></pattern></defs>
+            <rect width="600" height="360" fill="url(#nDots)"/>
+            <g fill="rgba(0,0,0,.22)"><ellipse cx="300" cy="170" rx="50" ry="56"/><path d="M210 360 L210 270 Q210 220 300 220 Q390 220 390 270 L390 360 Z"/></g>
+          </svg>
+          <span class="thumb-cap">// regional press image</span>
+        </div>
+        <div class="meta">
+          <span class="tag">Local</span>
+          <span class="sep">·</span>
+          <span>3 hours ago</span>
+        </div>
+        <h4>Southeastern states announce joint mutual-aid framework ahead of hurricane season</h4>
+        <p>An eleven-state working group, led by emergency management directors, formalized a streamlined deployment protocol that could shorten cross-border response times by an estimated 40%.</p>
+        <a class="more" href="#">Read on AP <span class="arr">↗</span></a>
+      </article>
+
+      <article class="ncard" data-source="GovTech" data-time="6h ago">
+        <div class="thumb sm">
+          <span class="src-pill">GovTech</span>
+        </div>
+        <div class="meta">
+          <span class="tag policy">Policy</span>
+          <span class="sep">·</span>
+          <span>6 hours ago</span>
+        </div>
+        <h4>DOJ updates accreditation guidance for mid-sized agencies</h4>
+        <p>Revised CALEA pathway lowers documentation burden for departments under 200 sworn while preserving outcome-based standards.</p>
+        <a class="more" href="#">Continue <span class="arr">↗</span></a>
+      </article>
+
+      <article class="ncard" data-source="SPSG Brief" data-time="Yesterday">
+        <div class="thumb sm spsg">
+          <span class="src-pill gold">SPSG Brief</span>
+        </div>
+        <div class="meta">
+          <span class="tag insight">Insight</span>
+          <span class="sep">·</span>
+          <span>Yesterday</span>
+        </div>
+        <h4>What we learned from 47 staffing studies in 2025</h4>
+        <p>Patterns in shift configuration, span of control, and overtime reveal where mid-sized agencies are leaving capacity on the table.</p>
+        <a class="more" href="#">Read brief <span class="arr">→</span></a>
+      </article>
+
+      <article class="ncard" data-source="Police1" data-time="2d ago">
+        <div class="thumb sm alt">
+          <span class="src-pill">Police1</span>
+        </div>
+        <div class="meta">
+          <span class="tag training">Training</span>
+          <span class="sep">·</span>
+          <span>2 days ago</span>
+        </div>
+        <h4>CIT recertification windows shorten in three states</h4>
+        <p>Georgia, Tennessee, and South Carolina move toward annual refreshers, citing improved outcomes in mental-health response data.</p>
+        <a class="more" href="#">Continue <span class="arr">↗</span></a>
+      </article>
+    </div>
+
+    <div class="ticker">
+      <span class="tk-label">Live wire</span>
+      <div class="tk-track">
+        <span><b>FEMA AFG</b> — Round 2 awards posted</span>
+        <span><b>Atlanta PD</b> — New chief sworn in this morning</span>
+        <span><b>NC EMD</b> — Coastal counties enter Stage 2 readiness</span>
+        <span><b>BJA</b> — Byrne JAG application window opens June 12</span>
+        <span><b>SC SLED</b> — Joint training exercise concludes day three</span>
+        <span><b>FEMA AFG</b> — Round 2 awards posted</span>
+        <span><b>Atlanta PD</b> — New chief sworn in this morning</span>
+        <span><b>NC EMD</b> — Coastal counties enter Stage 2 readiness</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <div class="trust">
+    <div class="lbl">Trusted by partner agencies</div>
+    <div class="row">
+      <div class="item shield"><span class="g"></span> METRO POLICE COALITION</div>
+      <div class="item diamond"><span class="g"></span> STATE FIRE MARSHALS</div>
+      <div class="item bar"><span class="g"></span> EMERGENCY MGMT ASSOC.</div>
+      <div class="item circle"><span class="g"></span> CORRECTIONS NETWORK</div>
+      <div class="item tri"><span class="g"></span> CAPITOL SECURITY</div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="section">
+    <div class="section-h">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Capabilities</div>
+        <h2>Three practices. <em>One standard.</em></h2>
+      </div>
+      <div class="right">
+        Integrated training, consulting, and strategic support — built for the realities of modern public safety leadership and the standards your communities depend on.
+      </div>
+    </div>
+
+    <div class="services">
+      <div class="svc hero-svc">
+        <div class="top">
+          <div class="icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 3 L21 7 L12 11 L3 7 Z" stroke-linejoin="round"/>
+              <path d="M5 9 V14 Q12 18 19 14 V9" stroke-linejoin="round"/>
+              <path d="M21 7 V13"/>
+            </svg>
+          </div>
+          <div class="num">01 / TRAINING</div>
+        </div>
+        <h3>Training academies &amp; certification</h3>
+        <p>POST-aligned curriculum, instructor development, and accredited continuing-education programs delivered on-site or at our regional training center.</p>
+        <div class="chips">
+          <span class="chip">Recruit academy</span>
+          <span class="chip">Use of force</span>
+          <span class="chip">FTO certification</span>
+          <span class="chip">CIT</span>
+        </div>
+        <a class="more" href="#">Browse course catalog <span class="arr">→</span></a>
+      </div>
+
+      <div class="svc">
+        <div class="top">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 3 V12 L18 15" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="num">02 / CONSULTING</div>
+        </div>
+        <h3>Agency consulting</h3>
+        <p>Independent assessments, accreditation readiness, policy review, and post-incident analysis grounded in command-level experience.</p>
+        <div class="chips">
+          <span class="chip">CALEA prep</span>
+          <span class="chip">Staffing studies</span>
+          <span class="chip">After-action review</span>
+        </div>
+        <a class="more" href="#">Engagement model <span class="arr">→</span></a>
+      </div>
+
+      <div class="svc">
+        <div class="top">
+          <div class="icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M3 21 L9 15 L13 19 L21 11" stroke-linejoin="round" stroke-linecap="round"/>
+              <path d="M15 11 L21 11 L21 17" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="num">03 / STRATEGY</div>
+        </div>
+        <h3>Strategic support &amp; grants</h3>
+        <p>Long-horizon planning, executive coaching, and grant strategy that turn five-year visions into funded, accountable programs.</p>
+        <div class="chips">
+          <span class="chip">Strategic planning</span>
+          <span class="chip">Federal grants</span>
+          <span class="chip">Executive coaching</span>
+        </div>
+        <a class="more" href="#">See case studies <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAND -->
+  <div class="stats-band">
+    <div class="head">
+      <h3>Outcomes earned in the field, <em>not in a brochure.</em></h3>
+      <div class="sub">Measurable results from a practice rooted in command experience and delivered alongside the agencies we serve.</div>
+    </div>
+    <div class="stats-row">
+      <div class="sb-stat"><div class="k">12,400<em>+</em></div><div class="l">officers trained &amp; certified</div></div>
+      <div class="sb-stat"><div class="k">98<em>%</em></div><div class="l">accreditation pass rate on first review</div></div>
+      <div class="sb-stat"><div class="k">$84<em>M</em></div><div class="l">in grants secured for partner agencies</div></div>
+      <div class="sb-stat"><div class="k">340<em>+</em></div><div class="l">departments &amp; municipalities served</div></div>
+    </div>
+  </div>
+
+  <!-- EXPERTISE -->
+  <section class="section tinted">
+    <div class="section-h">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Expertise</div>
+        <h2>Command experience, <em>uniformly applied.</em></h2>
+      </div>
+      <div class="right">
+        Our consultants average more than 22 years of sworn or fire-service leadership before joining the practice. We don't theorize about your operating environment — we've stood watch in it.
+      </div>
+    </div>
+
+    <div class="exp">
+      <div class="photo">
+        <div class="glow"></div>
+        <span class="badge">Field · 2025</span>
+        <svg class="silhouette" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+          <g fill="#fff">
+            <ellipse cx="200" cy="190" rx="52" ry="60"/>
+            <path d="M120 500 L120 300 Q120 250 200 250 Q280 250 280 300 L280 500 Z"/>
+          </g>
+        </svg>
+        <div class="ph-cap">// senior consultant — uniformed portrait, 4:5</div>
+      </div>
+
+      <div class="copy">
+        <h3>Led by principals with <em>verified command rank.</em></h3>
+        <p>Every Southeastern engagement is led personally by a principal consultant with command-rank experience, paired with subject-matter specialists in policy, data, and accreditation.</p>
+
+        <div class="creds">
+          <div class="cred">
+            <div class="ki">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 L20 6 V12 C20 17 16 21 12 22 C8 21 4 17 4 12 V6 Z" stroke-linejoin="round"/></svg>
+            </div>
+            <h4>Command-rank consultants</h4>
+            <p>Former chiefs, deputy chiefs, fire-service battalion commanders, and 911 directors lead every engagement.</p>
+          </div>
+          <div class="cred">
+            <div class="ki">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 12 L11 15 L16 9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h4>CALEA &amp; state accreditation</h4>
+            <p>Active assessors and team leaders for CALEA and four southeastern state programs.</p>
+          </div>
+          <div class="cred">
+            <div class="ki">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4 H19 L17 13 H7 Z" stroke-linejoin="round"/><path d="M9 13 V20 M15 13 V20 M7 20 H17" stroke-linecap="round"/></svg>
+            </div>
+            <h4>POST-certified instructors</h4>
+            <p>Master instructors recognized by Peace Officer Standards &amp; Training boards across eleven states.</p>
+          </div>
+          <div class="cred">
+            <div class="ki">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7 H20 V19 H4 Z M4 7 L12 13 L20 7" stroke-linejoin="round"/></svg>
+            </div>
+            <h4>Federal grant practice</h4>
+            <p>Dedicated grants team with success on COPS Hiring, BJA Byrne JAG, FEMA AFG, and SAFER awards.</p>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px">
+          <a href="#" class="btn btn-pill-primary">Meet the team <span class="arr">→</span></a>
+          <a href="#" class="btn btn-pill-ghost">Capability statement</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section">
+    <div class="section-h">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Voices from the field</div>
+        <h2>Trusted by the leaders we <em>serve alongside.</em></h2>
+      </div>
+      <div class="right">
+        From small-town chiefs to metropolitan command staff, our partners measure us on the standard they hold their own teams to: outcomes, integrity, and follow-through.
+      </div>
+    </div>
+
+    <div class="quotes">
+      <div class="q feature">
+        <div class="qmark">“</div>
+        <div class="body">Southeastern walked our agency through accreditation start-to-finish — and stayed in the room for the hard conversations. They show up like a partner who has worn the uniform.</div>
+        <div class="by">
+          <div class="av"></div>
+          <div>
+            <div class="who">Chief M. Halverson</div>
+            <div class="role">Metropolitan Police Department, GA</div>
+          </div>
+        </div>
+      </div>
+      <div class="q compact">
+        <div class="qmark">“</div>
+        <div class="body">Their staffing study reset our deployment model. Specific, defensible, ready to take to council the same week.</div>
+        <div class="by">
+          <div class="av" style="background:radial-gradient(circle at 60% 40%,#D6B98A,#7A5E32 70%)"></div>
+          <div>
+            <div class="who">Director R. Okafor</div>
+            <div class="role">County Emergency Mgmt, NC</div>
+          </div>
+        </div>
+      </div>
+      <div class="q compact">
+        <div class="qmark">“</div>
+        <div class="body">The instructor cadre is the strongest I've worked with in twenty-six years. Recruits leave ready to be partnered, not just sworn in.</div>
+        <div class="by">
+          <div class="av" style="background:radial-gradient(circle at 60% 40%,#A9BBD2,#3E5170 70%)"></div>
+          <div>
+            <div class="who">Asst. Chief D. Reyes</div>
+            <div class="role">Regional Sheriff's Office, AL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-wrap">
+    <div class="cta">
+      <div>
+        <h3>Standing by, <em>at the ready.</em></h3>
+        <p>Whether you're preparing for accreditation, rebuilding an academy, or pulling together an after-action review on a difficult night — start the conversation. Every briefing is confidential, no-cost, and led by a principal consultant.</p>
+      </div>
+      <div class="actions">
+        <a href="#" class="btn btn-pill-gold">Request a confidential briefing <span class="arr">→</span></a>
+        <a href="#" class="btn btn-pill-ghost" style="background:rgba(255,255,255,.08);color:#fff">Download capability statement</a>
+        <div class="cta-meta">// typical response within 1 business day · 24/7 incident line available</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/spsg-logo.jpg" alt="Southeastern Public Safety Group" />
+        <p>An independent professional services firm supporting law enforcement, fire service, corrections, and emergency management across the southeastern United States.</p>
+        <address>
+          <b>Headquarters</b>
+          1820 Peachtree Commons, Suite 410<br/>
+          Atlanta, Georgia 30309<br/><br/>
+          +1 (404) 555&#8209;0188<br/>
+          contact@southeasternus.org
+        </address>
+      </div>
+      <div class="foot-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#">Training academies</a></li>
+          <li><a href="#">Agency consulting</a></li>
+          <li><a href="#">Accreditation</a></li>
+          <li><a href="#">Strategic planning</a></li>
+          <li><a href="#">Grant services</a></li>
+          <li><a href="#">After-action review</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>About</h5>
+        <ul>
+          <li><a href="#">Leadership</a></li>
+          <li><a href="#">Consultant roster</a></li>
+          <li><a href="#">Practice areas</a></li>
+          <li><a href="#">Affiliations</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="#">Insights &amp; briefs</a></li>
+          <li><a href="#">Case studies</a></li>
+          <li><a href="#">Webinars</a></li>
+          <li><a href="#">Capability statement</a></li>
+          <li><a href="#">Press room</a></li>
+        </ul>
+      </div>
+      <div class="foot-col foot-news">
+        <h5>Field brief newsletter</h5>
+        <p>Quarterly insights on policy, accreditation, and operations — written for command staff.</p>
+        <div class="foot-inp">
+          <input placeholder="agency.email@dept.gov" />
+          <button>Subscribe</button>
+        </div>
+        <h5 style="margin-top:28px">24/7 incident line</h5>
+        <div class="h">+1 (404) 555&#8209;0911</div>
+        <div class="meta">For active engagements only</div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <div>© 2026 Southeastern Public Safety Group, LLC. All rights reserved.</div>
+      <div class="legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Accessibility</a>
+        <a href="#">Section 508</a>
+        <a href="#">SAM.gov</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<!-- Tweaks -->
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel">
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "accent": "#D9B24A",
+    "navy": "#0A1A38",
+    "radius": 28,
+    "headlineSize": 84,
+    "italicHeadline": true,
+    "glassNav": true,
+    "darkHero": true,
+    "showOpsCard": true,
+    "density": "regular"
+  }/*EDITMODE-END*/;
+
+  function App(){
+    const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+    React.useEffect(() => {
+      const r = document.documentElement;
+      r.style.setProperty('--gold', t.accent);
+      r.style.setProperty('--navy-1', t.navy);
+      // derive softer navy
+      r.style.setProperty('--radius-lg', t.radius + 'px');
+      r.style.setProperty('--radius-md', Math.max(10, t.radius - 10) + 'px');
+
+      // headline size
+      document.querySelectorAll('.hero h1').forEach(el => el.style.fontSize = t.headlineSize + 'px');
+      // italic toggle
+      document.querySelectorAll('.hero h1 em, .section h2 em').forEach(el => {
+        el.style.fontStyle = t.italicHeadline ? 'italic' : 'normal';
+        el.style.fontFamily = t.italicHeadline ? 'Newsreader' : 'Inter';
+        el.style.fontWeight = t.italicHeadline ? '300' : '600';
+      });
+      // glass nav
+      const nav = document.querySelector('.nav');
+      if (nav){
+        if (t.glassNav){
+          nav.style.background = 'rgba(255,255,255,.72)';
+          nav.style.backdropFilter = 'saturate(180%) blur(20px)';
+          nav.style.boxShadow = '0 1px 0 rgba(255,255,255,.6) inset, 0 8px 30px -10px rgba(10,26,56,.12)';
+        } else {
+          nav.style.background = '#fff';
+          nav.style.backdropFilter = 'none';
+          nav.style.boxShadow = '0 1px 0 rgba(10,26,56,.05), 0 8px 30px -10px rgba(10,26,56,.08)';
+        }
+      }
+      // dark hero photo
+      const hp = document.querySelector('.hero-photo');
+      if (hp){
+        hp.style.background = t.darkHero
+          ? 'linear-gradient(180deg, rgba(10,26,56,.0) 40%, rgba(10,26,56,.55) 100%), linear-gradient(140deg,#1A3A6B 0%, #0A1A38 60%, #06112A 100%)'
+          : 'linear-gradient(180deg, rgba(10,26,56,.0) 40%, rgba(10,26,56,.35) 100%), linear-gradient(140deg,#3A5C90 0%, #1F3A6B 60%, #102A52 100%)';
+      }
+      // ops card
+      const ops = document.querySelector('.ops-card');
+      if (ops) ops.style.display = t.showOpsCard ? '' : 'none';
+
+      // density (paddings)
+      const pad = t.density === 'compact' ? '88px 56px' : t.density === 'spacious' ? '160px 56px' : '120px 56px';
+      document.querySelectorAll('.section').forEach(el => el.style.padding = pad);
+    }, [t]);
+
+    return (
+      <TweaksPanel>
+        <TweakSection label="Brand" />
+        <TweakColor label="Accent (gold)" value={t.accent} onChange={(v)=>setTweak('accent', v)} />
+        <TweakColor label="Navy" value={t.navy} onChange={(v)=>setTweak('navy', v)} />
+
+        <TweakSection label="Type" />
+        <TweakSlider label="Headline size" value={t.headlineSize} min={56} max={120} unit="px" onChange={(v)=>setTweak('headlineSize', v)} />
+        <TweakToggle label="Italic editorial accent" value={t.italicHeadline} onChange={(v)=>setTweak('italicHeadline', v)} />
+
+        <TweakSection label="Geometry" />
+        <TweakSlider label="Card corner radius" value={t.radius} min={4} max={48} unit="px" onChange={(v)=>setTweak('radius', v)} />
+        <TweakRadio  label="Density" value={t.density} options={['compact','regular','spacious']} onChange={(v)=>setTweak('density', v)} />
+
+        <TweakSection label="Surfaces" />
+        <TweakToggle label="Glass navigation" value={t.glassNav} onChange={(v)=>setTweak('glassNav', v)} />
+        <TweakToggle label="Dark hero canvas" value={t.darkHero} onChange={(v)=>setTweak('darkHero', v)} />
+        <TweakToggle label="Show live ops card" value={t.showOpsCard} onChange={(v)=>setTweak('showOpsCard', v)} />
+      </TweaksPanel>
+    );
+  }
+
+  const root = document.createElement('div');
+  document.body.appendChild(root);
+  ReactDOM.createRoot(root).render(<App/>);
+</script>
+
+</body>
+</html>
